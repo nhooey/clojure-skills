@@ -5,7 +5,7 @@ Nix flake.
 
 Each skill is a self-contained directory under [`skills/`](skills/) with a
 `SKILL.md` that an agent loads on demand. Skills are built by
-[`agent-skill-flake`](https://github.com/nhooey/agent-skill-flake).
+[`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
 Packaging Clojure with Nix has its own skill, `nix-clojure`, in
 [nix-skills](https://github.com/nhooey/nix-skills).
 
