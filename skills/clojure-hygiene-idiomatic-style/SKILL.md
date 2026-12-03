@@ -25,6 +25,7 @@ _Follow Bozhidar Batsov's Clojure Style Guide and community idioms: model with p
 
 ## Formatting and linting
 
+- **No `#!/usr/bin/env bb` shebangs in `.clj` files:** omit `#!/usr/bin/env bb` shebangs from `.clj` files (they break Clojure syntax highlighting on GitHub and in parsers); invoke Babashka entrypoints via `bb` from a Nix wrapper or thin POSIX `sh` shim instead.
 - **Enforce with `cljfmt` and `clj-kondo`:** format source with `cljfmt` and lint to zero `clj-kondo` warnings, wired into `nix flake check` as `nix-clojure` describes.
   When working against a running nREPL, follow `clojure-repl-first` for reloading and linting.
 - **Reviewing:** flag `defrecord`/`deftype` where a map suffices, manual `loop`/`recur` replaceable by a pipeline, `:use` or `:refer :all`, nil-punning bugs where `false` or `nil` is valid data, and non-idiomatic naming.
