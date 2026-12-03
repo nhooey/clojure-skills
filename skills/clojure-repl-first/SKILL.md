@@ -1,14 +1,6 @@
 ---
 name: clojure-repl-first
-description: |
-  Change Clojure or ClojureScript REPL-first and bottom up: evaluate what
-  you'll touch before writing, write small documented functions, reload
-  only changed namespaces (never `:reload-all`), keep each REPL trial worth
-  keeping as a `deftest`, lint to zero clj-kondo warnings and run the tests
-  before one full build at the end. Covers the project's dev-shell commands
-  for each step, bracket repair around edits, Malli function schemas on
-  boundary functions, and why a REPL hides deleted vars. Use for any change
-  to Clojure or ClojureScript source in a project with an nREPL.
+description: "Change Clojure or ClojureScript REPL-first and bottom up: evaluate what you'll touch before writing, write small documented functions, reload only changed namespaces (never `:reload-all`), keep each REPL trial worth keeping as a `deftest`, lint to zero clj-kondo warnings and run the tests before one full build at the end. Covers the project's dev-shell commands for each step, bracket repair around edits, Malli function schemas on boundary functions, and why a REPL hides deleted vars. Use for any change to Clojure or ClojureScript source in a project with an nREPL."
 tags: [clojure]
 allowed-tools:
   - Bash
