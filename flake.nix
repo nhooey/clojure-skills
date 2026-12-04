@@ -37,6 +37,14 @@
       url = "github:nhooey/skill-authoring-skills";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    document-skills = {
+      url = "github:nhooey/document-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
+      };
+    };
   };
 
   outputs =
@@ -175,6 +183,10 @@
               "*.yaml"
               "*.yml"
             ];
+            settings.formatter.markdown-sentence-per-line = {
+              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
+              includes = [ "*.md" ];
+            };
           };
 
           # The devshellSkills module (imported above) supplies this devShell's
