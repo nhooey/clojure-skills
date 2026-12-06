@@ -69,6 +69,10 @@
         # scripts/ are installed. Lower-case names only, so a skill's
         # README.md stays in the repo for people instead of being installed.
         extraFiles = [ "[a-z]*.md" ];
+        extraDirs = [
+          "harness"
+          "model-tiers"
+        ];
         # Name the aggregate by owner+topic (agent-skills-nhooey-clojure-all)
         # rather than the owner-wide `agent-skills-nhooey-all`. The owner-wide
         # key would collide across all repos this owner publishes under
