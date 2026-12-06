@@ -8,13 +8,11 @@ Packaging Clojure with Nix has its own skill, `nix-clojure`, in [nix-skills](htt
 
 ## Skills
 
-| Skill                                                                                | What it does                                                                                                                      |
-| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| [`clojure-hygiene-functional-core`](skills/clojure-hygiene-functional-core/SKILL.md) | Pure functional core in a thin effectful shell for Clojure and Babashka: immutable data, errors as values and Nix-pinned bb.      |
-| [`clojure-hygiene-idiomatic-style`](skills/clojure-hygiene-idiomatic-style/SKILL.md) | Idiomatic Clojure and Babashka style: plain data, threading pipelines, `:as` requires, nil-punning hygiene, cljfmt and clj-kondo. |
-| [`clojure-repl-first`](skills/clojure-repl-first/SKILL.md)                           | Change Clojure REPL-first: reload changed namespaces, keep trials as tests, lint and test, build once.                            |
+| Skill                                | What it does                                                                                                                                                                                  |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`clojure`](skills/clojure/SKILL.md) | Functional core in a thin effectful shell, plain-data Clojure and Babashka style, Nix-pinned Babashka dependencies, Malli boundary schemas, cljfmt/clj-kondo, and REPL-first nREPL workflows. |
 
-A project names its own dev-shell commands for each step in `.agents/skills/clojure-repl-first.preferences.md`.
+A project names its own dev-shell commands for each step in `.agents/skills/clojure.preferences.md`.
 
 ## Install
 
@@ -41,9 +39,7 @@ The other apps:
 Package outputs:
 
 - `agent-skills-nhooey-clojure-all`: the aggregate of every skill (also `default`)
-- `agent-skill-nhooey-clojure-hygiene-functional-core`
-- `agent-skill-nhooey-clojure-hygiene-idiomatic-style`
-- `agent-skill-nhooey-clojure-repl-first`
+- `agent-skill-nhooey-clojure`
 
 ## Development
 
