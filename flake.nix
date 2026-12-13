@@ -14,7 +14,10 @@
       url = "github:nhooey/agent-skills-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
+        devshell.follows = "devshell";
       };
     };
     devshell = {
@@ -25,6 +28,8 @@
       url = "github:nhooey/document-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
@@ -32,7 +37,13 @@
     # The `skill-citations` tool and the `citations-<skill>` checks.
     skill-authoring-skills = {
       url = "github:nhooey/skill-authoring-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     # Declared explicitly even though `agent-skills-nix` already pulls in
     # `treefmt-nix` transitively: this flake owns its formatter toolchain
