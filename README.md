@@ -54,8 +54,7 @@ Inside the dev shell:
 - `check`: `nix flake check`
 - `fmt`: format the tree with treefmt
 - `update-flake`: update the root flake's inputs
-- `reconcile-skills`: install, update and sweep the dev shell's skills, as entering the shell does
-- `update-skills-devshell`: bump the `skills-devshell/` lock, then reconcile the skills
-- `reap-skills`: remove every skill the dev shell installed
 - `skill-citations`: lock, verify or drift-check a skill's citations
 - `skill-lint`: lint each skill's frontmatter and links (`checks/skill-lint.sh`, tested by `checks/skill-lint-test.sh`)
+
+Project AI skills are declared in `.agents/skills.yaml` and synced into `.agents/skills/` with `nix run github:nhooey/agent-skills-nix#reconcile`.
