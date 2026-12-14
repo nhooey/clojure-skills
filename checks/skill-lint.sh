@@ -30,15 +30,15 @@ USAGE
 }
 
 case ${1-} in
-  -h | --help)
-    usage
-    exit 0
-    ;;
-  -*)
-    printf 'skill-lint: unknown option: %s\n' "$1" >&2
-    usage >&2
-    exit 2
-    ;;
+-h | --help)
+  usage
+  exit 0
+  ;;
+-*)
+  printf 'skill-lint: unknown option: %s\n' "$1" >&2
+  usage >&2
+  exit 2
+  ;;
 esac
 if (($# > 1)); then
   usage >&2
@@ -104,7 +104,7 @@ check_links() {
   dir=$(dirname "$file")
   while IFS= read -r target; do
     case $target in
-      *://* | mailto:*) continue ;;
+    *://* | mailto:*) continue ;;
     esac
     path=${target%%#*}
     anchor=
