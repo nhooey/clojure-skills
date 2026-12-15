@@ -11,8 +11,8 @@ failures=0
 
 # make_skill DIR NAME SKILL_MD_BODY: write DIR/NAME/SKILL.md.
 make_skill() {
-  mkdir -p "$1/$2"
-  printf '%s\n' "$3" >"$1/$2/SKILL.md"
+	mkdir -p "$1/$2"
+	printf '%s\n' "$3" >"$1/$2/SKILL.md"
 }
 
 good_frontmatter='---
@@ -24,17 +24,17 @@ description: |
 
 # expect_fail CASE PATTERN: lint $work/CASE must exit 1 and print PATTERN.
 expect_fail() {
-  local out
-  if out=$("$lint" "$work/$1" 2>&1); then
-    echo "FAIL $1: lint passed, expected: $2"
-    failures=$((failures + 1))
-  elif ! grep -qF -- "$2" <<<"$out"; then
-    echo "FAIL $1: expected '$2' in:"
-    printf '%s\n' "$out"
-    failures=$((failures + 1))
-  else
-    echo "ok   $1"
-  fi
+	local out
+	if out=$("$lint" "$work/$1" 2>&1); then
+		echo "FAIL $1: lint passed, expected: $2"
+		failures=$((failures + 1))
+	elif ! grep -qF -- "$2" <<<"$out"; then
+		echo "FAIL $1: expected '$2' in:"
+		printf '%s\n' "$out"
+		failures=$((failures + 1))
+	else
+		echo "ok   $1"
+	fi
 }
 
 make_skill "$work/clean" demo "$good_frontmatter
@@ -58,11 +58,11 @@ See [Usage](#usage) and [notes](notes.md#the-notes \"The notes\"), not \`[code](
 "
 printf '# The notes\n' >"$work/clean/demo/notes.md"
 if "$lint" "$work/clean" >/dev/null; then
-  echo "ok   clean"
+	echo "ok   clean"
 else
-  echo "FAIL clean: lint failed on a clean skill"
-  "$lint" "$work/clean" || true
-  failures=$((failures + 1))
+	echo "FAIL clean: lint failed on a clean skill"
+	"$lint" "$work/clean" || true
+	failures=$((failures + 1))
 fi
 
 make_skill "$work/quoted-name" demo '---
@@ -71,11 +71,11 @@ description: >
   A demo skill.
 ---'
 if out=$("$lint" "$work/quoted-name" 2>&1); then
-  echo "ok   quoted-name"
+	echo "ok   quoted-name"
 else
-  echo "FAIL quoted-name: lint failed on a quoted name:"
-  printf '%s\n' "$out"
-  failures=$((failures + 1))
+	echo "FAIL quoted-name: lint failed on a quoted name:"
+	printf '%s\n' "$out"
+	failures=$((failures + 1))
 fi
 
 mkdir -p "$work/no-skill-md/demo"
@@ -151,19 +151,19 @@ expect_fail empty "no skills found"
 # expect_usage NAME STATUS PATTERN ARGS...: lint ARGS must exit STATUS
 # and print PATTERN.
 expect_usage() {
-  local name=$1 want=$2 pattern=$3 out status=0
-  shift 3
-  out=$("$lint" "$@" 2>&1) || status=$?
-  if ((status != want)); then
-    echo "FAIL $name: exit $status, expected $want"
-    failures=$((failures + 1))
-  elif ! grep -qF -- "$pattern" <<<"$out"; then
-    echo "FAIL $name: expected '$pattern' in:"
-    printf '%s\n' "$out"
-    failures=$((failures + 1))
-  else
-    echo "ok   $name"
-  fi
+	local name=$1 want=$2 pattern=$3 out status=0
+	shift 3
+	out=$("$lint" "$@" 2>&1) || status=$?
+	if ((status != want)); then
+		echo "FAIL $name: exit $status, expected $want"
+		failures=$((failures + 1))
+	elif ! grep -qF -- "$pattern" <<<"$out"; then
+		echo "FAIL $name: expected '$pattern' in:"
+		printf '%s\n' "$out"
+		failures=$((failures + 1))
+	else
+		echo "ok   $name"
+	fi
 }
 
 expect_usage help 0 "usage: skill-lint" --help
@@ -180,6 +180,6 @@ expect_usage default-dir 0 "1 skill(s) clean"
 popd >/dev/null
 
 if ((failures > 0)); then
-  echo "$failures case(s) failed"
-  exit 1
+	echo "$failures case(s) failed"
+	exit 1
 fi

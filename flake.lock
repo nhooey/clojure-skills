@@ -2,9 +2,7 @@
   "nodes": {
     "agent-skills-nix": {
       "inputs": {
-        "devshell": [
-          "devshell"
-        ],
+        "devshell": "devshell",
         "flake-parts": [
           "flake-parts"
         ],
@@ -14,9 +12,7 @@
         "systems": [
           "systems"
         ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
+        "treefmt-nix": "treefmt-nix"
       },
       "locked": {
         "lastModified": 1796312898,
@@ -35,6 +31,7 @@
     "devshell": {
       "inputs": {
         "nixpkgs": [
+          "agent-skills-nix",
           "nixpkgs"
         ]
       },
@@ -49,39 +46,6 @@
       "original": {
         "owner": "numtide",
         "repo": "devshell",
-        "type": "github"
-      }
-    },
-    "document-skills": {
-      "inputs": {
-        "agent-skills-nix": [
-          "agent-skills-nix"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": [
-          "systems"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ],
-        "unicode-cldr": "unicode-cldr"
-      },
-      "locked": {
-        "lastModified": 1796388787,
-        "narHash": "sha256-Di1mIcBCr3VCPiLxR6dM+y4CVKPCrX/ljudJSjY+yto=",
-        "owner": "nhooey",
-        "repo": "document-skills",
-        "rev": "d5116677398307a474d3d49bdc378de75d7e044e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "document-skills",
         "type": "github"
       }
     },
@@ -124,45 +88,9 @@
     "root": {
       "inputs": {
         "agent-skills-nix": "agent-skills-nix",
-        "devshell": "devshell",
-        "document-skills": "document-skills",
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
-        "skill-authoring-skills": "skill-authoring-skills",
-        "systems": "systems",
-        "treefmt-nix": "treefmt-nix"
-      }
-    },
-    "skill-authoring-skills": {
-      "inputs": {
-        "agent-skill-flake": [
-          "agent-skills-nix"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": [
-          "systems"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793737061,
-        "narHash": "sha256-8jYqiygLleorlRg51ZwYgJtvfXpp/zWN3ZAfxMHZ2u8=",
-        "owner": "nhooey",
-        "repo": "skill-authoring-skills",
-        "rev": "05db4eb6df8b42c356f5e39466aedaf580d1ccd7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "skill-authoring-skills",
-        "type": "github"
+        "systems": "systems"
       }
     },
     "systems": {
@@ -183,37 +111,21 @@
     "treefmt-nix": {
       "inputs": {
         "nixpkgs": [
+          "agent-skills-nix",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1791885023,
-        "narHash": "sha256-C3alQ2MEt0zVrUSho5NUDo3jmhbff72++bfwoqT9Omo=",
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "0d6d739a833ba9a9c93034862e4a7b061a062a1c",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
         "type": "github"
       },
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "unicode-cldr": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792609603,
-        "narHash": "sha256-dCB1uEV77Zxv1Jk4obMnTsdY84mBC4hFvXRuMjghTbw=",
-        "owner": "unicode-org",
-        "repo": "cldr",
-        "rev": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
-        "type": "github"
-      },
-      "original": {
-        "owner": "unicode-org",
-        "ref": "release-49",
-        "repo": "cldr",
         "type": "github"
       }
     }
