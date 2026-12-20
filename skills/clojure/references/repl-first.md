@@ -3,13 +3,34 @@
 _Work in the REPL from the bottom up, and let tools check what reading the code can't: a running REPL answers what a function takes and returns in a second, while a full build takes minutes._
 
 Use the project's dev-shell commands (`menu` lists them, and each accepts `--help`) or the commands in the preferences file rather than the long forms they wrap.
-If the nREPL isn't running, start it once in the background and keep it running.
+If the worktree's nREPL isn't running, start one headless daemon in the background and keep it warm until the worktree is released.
+
+## Three-loop cadence
+
+| Loop | Latency | Primary commands | When to run |
+| --- | --- | --- | --- |
+| Inner | Sub-second | `clj-skill repl eval`, `cider test`, `cider retest` | Default edit-reload-test cycle in a warm worktree-local `cider-nrepl` |
+| Middle | Seconds (async) | `clj-kondo` + targeted cold `clojure -M:test --focus ...` | Non-blocking background checkpoint at logical boundaries |
+| Outer | Minutes | Full clean `nix flake check` / full `clojure -M:test` | Final gate before commit, PR, or handoff (or in a dedicated verifier) |
+
+- **Inner loop (default, sub-second):** start one worktree-local headless `cider-nrepl` daemon with `--port 0` writing a gitignored `.nrepl-port` file.
+  Resolve `.nrepl-port` strictly from the active worktree and never connect to a parent checkout's REPL.
+  Use `clj-skill repl eval`, `cider test`, and `cider retest` for edit-reload-test cycles instead of repeated cold `clojure -M:test` invocations.
+  Restart the nREPL daemon whenever `deps.edn` changes, and tear it down cleanly before releasing the worktree.
+- **Middle loop (non-blocking async checkpoints):** kick off clean-process checks (`clj-kondo` plus targeted cold `clojure -M:test --focus ...`) asynchronously in the background, keeping at most one active background check per worktree.
+  Trigger a checkpoint at logical boundaries:
+  - **Completed unit:** after finishing a namespace or leaf change.
+  - **Symbol churn:** after deleting or renaming public symbols, which a warm REPL can keep resolved until a fresh process catches them.
+  - **Dispatch or resource edits:** after editing `defprotocol`, `defmulti`, or `resources/`.
+  - **Periodic drift check:** every ~5–10 REPL edits.
+  Continue iterating in the warm REPL while the background check runs unless it wakes with a failure.
+- **Outer loop (PR and handoff gate):** run the full clean `nix flake check` or full `clojure -M:test` suite before committing, opening a PR, or handing off to a dedicated verifier.
 
 ## The loop
 
 1. **Find out before writing.**
    Evaluate the functions to be changed in the nREPL, on real or seeded data, to inspect their inputs and outputs.
-   Use `clj-nrepl-eval`, where the dev shell provides it, to evaluate forms with automatic bracket repair.
+   Use `clj-skill repl eval` (or `clj-nrepl-eval` where the dev shell provides it) to evaluate forms in the active worktree's nREPL.
 2. **Write small functions, bottom up.**
    Each function does one thing, with a docstring stating what it gives the caller rather than how it works.
    Place implementation notes in `;;` comments only where the code does something surprising.
@@ -24,12 +45,12 @@ If the nREPL isn't running, start it once in the background and keep it running.
    Add a test for every data query (XTQL, HoneySQL, Datalog) when writing or changing it: only executing the query catches forms the database rejects.
    See `xtdb-clojure` when writing XTQL queries.
 6. **Lint: zero warnings.**
-   Run `clj-kondo` over all source directories.
-   It takes about a second and catches what a REPL hides: a REPL retains old definitions, so a renamed or deleted var still resolves there until a fresh build fails.
+   Run `clj-kondo` over all source directories (including as part of middle-loop async checkpoints).
+   It takes about a second and catches what a REPL hides: a REPL retains old definitions, so a renamed or deleted var still resolves there until a fresh process fails.
 7. **Test.**
-   Run tests through the REPL so they exercise reloaded code and fail on regressions; for ClojureScript, also run JS-side tests and compile the app.
+   Run `cider test` and `cider retest` through the warm REPL so they exercise reloaded code and fail fast on regressions, and back them with targeted cold `clojure -M:test --focus ...` checkpoints in the middle loop; for ClojureScript, also run JS-side tests and compile the app.
 8. **Build once, at the end.**
-   A full build (such as `nix build`) compiles from scratch and takes minutes: use it as the final check, not for iterative error discovery.
+   Run the outer-loop gate (full clean `nix flake check`, full `clojure -M:test`, or `nix build`) once before committing or in a dedicated verifier, not for iterative error discovery.
    Restart the app from that build to verify it whole.
 
 ## Types at boundaries
