@@ -29,8 +29,8 @@ If the worktree's nREPL isn't running, start one headless daemon in the backgrou
 ## Nix devshell wiring
 
 In Nix flake Clojure repositories, wire up the warm-REPL devshell commands (`repl`, `repl-nrepl`, `repl-eval`, `repl-test`, `clj-skill`, plus `clojure-lsp` and `clj-kondo`) instead of hand-rolling per-repo wrapper scripts.
-Import `clojure-repl-nix.flakeModules.default` from `github:nhooey/clojure-repl-nix` directly for standalone use, or `nix-dev-modules.flakeModules.clojure-repl` / `nix-dev-modules.flakeModules.default` when already using `nix-dev-modules`, and enable `clojureRepl.enable = true`.
-Pair the module with `clj-skill` from `agent-skills-nixpkgs.packages.<system>.clj-skill` to provide the `clj-skill` CLI in the devshell.
+Import `clojure-repl-nix.flakeModules.default` from `github:nhooey/clojure-repl-nix` directly for standalone use, or `nix-dev-modules.flakeModules.clojure-repl` / `nix-dev-modules.flakeModules.default` when already using `nix-dev-modules`, and enable `clojureRepl.enable = true;`.
+Enabling `clojureRepl.enable = true;` ships `clj-skill` by default with no extra `agent-skills-nixpkgs` flake input needed; pass `cljSkillPackage = null;` only to opt out.
 
 ## The loop
 
