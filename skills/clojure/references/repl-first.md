@@ -26,6 +26,12 @@ If the worktree's nREPL isn't running, start one headless daemon in the backgrou
   Continue iterating in the warm REPL while the background check runs unless it wakes with a failure.
 - **Outer loop (PR and handoff gate):** run the full clean `nix flake check` or full `clojure -M:test` suite before committing, opening a PR, or handing off to a dedicated verifier.
 
+## Nix devshell wiring
+
+In Nix flake Clojure repositories, wire up the warm-REPL devshell commands (`repl`, `repl-nrepl`, `repl-eval`, `repl-test`, `clj-skill`, plus `clojure-lsp` and `clj-kondo`) instead of hand-rolling per-repo wrapper scripts.
+Import `clojure-repl-nix.flakeModules.default` from `github:nhooey/clojure-repl-nix` directly for standalone use, or `nix-dev-modules.flakeModules.clojure-repl` / `nix-dev-modules.flakeModules.default` when already using `nix-dev-modules`, and enable `clojureRepl.enable = true`.
+Pair the module with `clj-skill` from `agent-skills-nixpkgs.packages.<system>.clj-skill` to provide the `clj-skill` CLI in the devshell.
+
 ## The loop
 
 1. **Find out before writing.**
