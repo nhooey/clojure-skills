@@ -25,6 +25,8 @@ If the worktree's nREPL isn't running, start one headless daemon in the backgrou
   - **Periodic drift check:** every ~5–10 REPL edits.
   Continue iterating in the warm REPL while the background check runs unless it wakes with a failure.
 - **Outer loop (PR and handoff gate):** run the full clean `nix flake check` or full `clojure -M:test` suite before committing, opening a PR, or handing off to a dedicated verifier.
+  Keep heavy AOT and native-image targets (GraalVM `native-image`, JDK Leyden `-XX:AOTCache`) strictly at this outer PR, CI, or release gate, never in the warm-REPL inner edit loop.
+  Whenever a change adds new Java interop, reflection, resource loads, or CLI subcommands in a repository with a `native-image` target, refresh `reachability-metadata.json` via the tracing agent before merging so native-image checks do not drift on the default branch.
 
 ## Nix devshell wiring
 
