@@ -28,6 +28,17 @@ If the worktree's nREPL isn't running, start one headless daemon in the backgrou
   Keep heavy AOT and native-image targets (GraalVM `native-image`, JDK Leyden `-XX:AOTCache`) strictly at this outer PR, CI, or release gate, never in the warm-REPL inner edit loop.
   Whenever a change adds new Java interop, reflection, resource loads, or CLI subcommands in a repository with a `native-image` target, refresh `reachability-metadata.json` via the tracing agent before merging so native-image checks do not drift on the default branch.
 
+## GraalVM native-image build mitigations
+
+Two partial mitigations reduce GraalVM `native-image` build latency in `clj-nix` projects:
+
+- **Quick-build mode (`-Ob`):** usable today in `clj-nix` by adding `"-Ob"` to `nativeImage.extraNativeImageBuildArgs` for local native smoke builds, roughly halving compile time at the cost of a larger, slightly slower binary; keep default `-O2` for release packages.
+- **Layered Native Images (upstream GraalVM experimental feature):** splits a native binary into a cached base layer (JDK plus third-party dependencies) and a thin application layer so application edits avoid re-analyzing and recompiling the JDK and dependencies.
+- **Required `clj-nix` support for layered builds:**
+  1. Split `mkCljApp`'s `nativeImage` build into a base-layer derivation keyed only on locked dependencies (`deps-lock.json`) and GraalVM/JDK (`--layer-create` / `-H:LayerCreate`), plus a thin application-layer derivation compiling project sources against that base layer (`--layer-use` / `-H:LayerUse`).
+  2. Expose a `nativeImage.layered` module option in `mkCljApp` gated on a GraalVM version that supports layers.
+  3. Verify compatibility with Clojure's `--initialize-at-build-time` across base and application layers as upstream GraalVM stabilizes layered images.
+
 ## Nix devshell wiring
 
 In Nix flake Clojure repositories, wire up the warm-REPL devshell commands (`repl`, `repl-nrepl`, `repl-eval`, `repl-test`, `clj-skill`, plus `clojure-lsp` and `clj-kondo`) instead of hand-rolling per-repo wrapper scripts.
