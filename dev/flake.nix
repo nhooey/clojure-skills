@@ -26,23 +26,11 @@
         nixpkgs.follows = "dev-nixpkgs";
         flake-parts.follows = "dev-flake-parts";
         systems.follows = "dev-systems";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.inputs = {
           nixpkgs.follows = "dev-nixpkgs";
           flake-parts.follows = "dev-flake-parts";
           systems.follows = "dev-systems";
-          devshell.follows = "devshell";
         };
-      };
-    };
-
-    # The `skill-citations` tool and the `citations-<skill>` checks.
-    skill-authoring-skills = {
-      url = "github:nhooey/skill-authoring-skills";
-      inputs = {
-        nixpkgs.follows = "dev-nixpkgs";
-        systems.follows = "dev-systems";
-        flake-parts.follows = "dev-flake-parts";
       };
     };
 

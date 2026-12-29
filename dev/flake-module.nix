@@ -15,50 +15,69 @@
       # The skill linter, a dev shell command and the `skill-lint` check.
       skill-lint = pkgs.writeShellApplication {
         name = "skill-lint";
-        runtimeInputs = with pkgs; [
-          coreutils
-          findutils
-          gawk
-          gnugrep
-          gnused
-          yq-go
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.findutils
+          pkgs.gawk
+          pkgs.gnugrep
+          pkgs.gnused
+          pkgs.yq-go
         ];
         text = builtins.readFile ../scripts/skill-lint.sh;
       };
     in
     {
-      # `verify` for every skill with a citations.lock.json, a build of
-      # every package so `nix flake check` fails when one breaks, a lint
-      # of each skill's frontmatter and links, the lint's own tests, and a
-      # run of each "Your preferences" command line through a symlinked
-      # skill folder.
-      checks =
-        inputs.skill-authoring-skills.lib.citationChecks {
+      # A build of every package so `nix flake check` fails when one breaks,
+      # a lint of each skill's frontmatter and links, the lint's own tests,
+      # a run of each "Your preferences" command line through a symlinked
+      # skill folder, and lockfile / manifest / public-leak checks from
+      # `agent-skills-nix`.
+      checks = removeAttrs self.packages.${system} [ "default" ] // {
+        skill-lint = pkgs.runCommand "skill-lint" { } ''
+          ${pkgs.lib.getExe skill-lint} ${../skills}
+          touch $out
+        '';
+        skill-lint-test = pkgs.runCommand "skill-lint-test" { } ''
+          ${pkgs.bash}/bin/bash ${../tests/skill-lint-test.sh} ${pkgs.lib.getExe skill-lint}
+          touch $out
+        '';
+        preferences-section-test = pkgs.runCommand "preferences-section-test" { } ''
+          ${pkgs.bash}/bin/bash ${../tests/preferences-section-test.sh} ${../skills}
+          touch $out
+        '';
+        skill-lock = inputs.agent-skills-nix.lib.mkSkillLockCheck {
           inherit pkgs;
-          root = ../.;
-        }
-        // removeAttrs self.packages.${system} [ "default" ]
-        // {
-          skill-lint = pkgs.runCommand "skill-lint" { } ''
-            ${pkgs.lib.getExe skill-lint} ${../skills}
-            touch $out
-          '';
-          skill-lint-test = pkgs.runCommand "skill-lint-test" { } ''
-            ${pkgs.bash}/bin/bash ${../tests/skill-lint-test.sh} ${pkgs.lib.getExe skill-lint}
-            touch $out
-          '';
-          preferences-section-test = pkgs.runCommand "preferences-section-test" { } ''
-            ${pkgs.bash}/bin/bash ${../tests/preferences-section-test.sh} ${../skills}
-            touch $out
-          '';
+          name = "skill-lock";
+          lockFile = ../flake.lock;
         };
+        dev-skill-lock = inputs.agent-skills-nix.lib.mkSkillLockCheck {
+          inherit pkgs;
+          name = "dev-skill-lock";
+          lockFile = ./flake.lock;
+        };
+        skills-manifest = inputs.agent-skills-nix.lib.mkSkillsManifestCheck {
+          inherit pkgs;
+          manifestFile = ../.agents/skills.yaml;
+        };
+        public-leak = inputs.agent-skills-nix.lib.mkPublicLeakCheck {
+          inherit pkgs;
+          paths = [
+            ../skills
+            ../README.md
+            ../AGENTS.md
+          ];
+        };
+      };
 
       devshells.default = {
-        name = "clojure-skills";
-        motd = ''
-          {bold}{14}🚀 Entering clojure-skills dev shell{reset}
-          Run {bold}menu{reset} to list available commands.
-        '';
+        devshell = {
+          name = "clojure-skills";
+          motd = ''
+            {bold}{14}🚀 Entering clojure-skills dev shell{reset}
+            Run {bold}menu{reset} to list available commands.
+          '';
+          startup.skills-hint.text = inputs.agent-skills-nix.lib.devShellSkillsHint;
+        };
         commands = [
           # ci
           {
@@ -85,12 +104,6 @@
           }
 
           # skills
-          {
-            category = "skills";
-            name = "skill-citations";
-            help = "lock, verify or drift-check a skill's upstream citations";
-            package = inputs.skill-authoring-skills.packages.${system}.skill-citations;
-          }
           {
             category = "skills";
             name = "skill-lint";

@@ -44,8 +44,8 @@ Package outputs:
 
 ```bash
 nix develop      # enter the dev shell; run `menu` to list commands
-nix fmt          # nixfmt over *.nix, prettier over *.md / *.yaml
-nix flake check  # the treefmt check, a build of every package, `skill-lint` over skills/ with its tests, tests/preferences-section-test.sh over skills/, and `skill-citations verify` for each skill with citations
+nix fmt          # nixfmt over *.nix, shfmt over *.sh, yamlfmt over *.yaml / *.yml, markdown-sentence-per-line over *.md
+nix flake check  # treefmt, package builds, skill-lint and its tests, preferences-section-test, skill-lock / dev-skill-lock, skills-manifest, and public-leak
 ```
 
 Inside the dev shell:
@@ -53,7 +53,6 @@ Inside the dev shell:
 - `check`: `nix flake check`
 - `fmt`: format the tree with treefmt
 - `update-flake`: update the root flake's inputs
-- `skill-citations`: lock, verify or drift-check a skill's citations
 - `skill-lint`: lint each skill's frontmatter and links (`scripts/skill-lint.sh`, tested by `tests/skill-lint-test.sh`)
 
 Project AI skills are declared in `.agents/skills.yaml` and synced into `.agents/skills/` with `nix run github:nhooey/agent-skills-nix#reconcile`.
